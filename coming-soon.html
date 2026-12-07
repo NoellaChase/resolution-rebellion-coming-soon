@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Resolution Rebellion — Coming Soon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4d54ab;
+            --primary-dark: #3d4499;
+            --primary-light: #6b72c4;
+            --secondary-pink: #ffdddd;
+            --cream: #fff8f6;
+            --text: #000000;
+            --text-light: #666666;
+            --text-muted: #999999;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'PT Serif', serif;
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        .email-capture {
+            background: var(--white);
+            border: 2px solid var(--secondary-pink);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(77, 84, 171, 0.1);
+        }
+
+        .email-capture h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .email-capture p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        input[type="email"] {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--secondary-pink);
+            border-radius: 8px;
+            background: var(--white);
+            color: var(--text);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="email"]::placeholder {
+            color: var(--text-muted);
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(77, 84, 171, 0.1);
+        }
+
+        button {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(77, 84, 171, 0.3);
+        }
+
+        .success-message {
+            display: none;
+            color: var(--primary);
+            font-weight: 500;
+            margin-top: 1rem;
+            font-family: 'PT Serif', serif;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--secondary-pink);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .privacy-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .form-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Resolution Rebellion</div>
+        <h1>Coming Soon</h1>
+        <p class="subtitle">25 Days of Intention Without the Pressure</p>
+
+        <div class="email-capture">
+            <h2>Be the First to Know</h2>
+            <p>Drop your email and I'll let you know the moment the Resolution Rebellion is ready. No spam, just a heads up.</p>
+            
+            <form id="notifyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        name="email" 
+                        placeholder="your@email.com" 
+                        required
+                        id="emailInput"
+                    >
+                    <button type="submit">Notify Me</button>
+                </div>
+            </form>
+            <div class="success-message" id="successMessage">
+                ✨ You're on the list! I'll reach out when it's ready.
+            </div>
+            <p class="privacy-note">Your email is safe with me. No spam, ever.</p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">📓</div>
+                <div class="feature-title">Anti-Resolution Planner</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎴</div>
+                <div class="feature-title">Day Cards</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Permission Slips</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple form handling - replace with your actual form endpoint
+        document.getElementById('notifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // For now, just show success message
+            // In production, connect to your email service (ConvertKit, Mailchimp, etc.)
+            document.getElementById('successMessage').classList.add('show');
+            document.getElementById('emailInput').value = '';
+            
+            // TODO: Connect to your email marketing platform
+            // Options: ConvertKit, Mailchimp, MailerLite, or Google Forms
+        });
+    </script>
+</body>
+</html>

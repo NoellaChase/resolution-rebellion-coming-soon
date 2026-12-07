@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Resolution Planner — Resolution Rebellion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a1a2e;
+            --gold: #d4af37;
+            --cream: #f5f5f0;
+            --sage: #87ae73;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a6e;
+            --bg-light: #fafaf8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .planner {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .header .date {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border-left: 4px solid var(--sage);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .prompt-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px dashed var(--gold);
+            margin: 1rem 0;
+            min-height: 80px;
+        }
+
+        .prompt-box p {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 0.5rem;
+        }
+
+        .lines {
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            min-height: 120px;
+            padding: 1rem;
+            background: white;
+        }
+
+        .checkbox-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checkbox-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkbox-list li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: var(--sage);
+            font-size: 1.2rem;
+        }
+
+        .permission-slip {
+            background: linear-gradient(135deg, var(--navy) 0%, #16213e 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin: 2rem 0;
+            border: 3px solid var(--gold);
+        }
+
+        .permission-slip h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .permission-slip p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gold);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .page-break {
+            page-break-after: always;
+            margin: 3rem 0;
+            border-top: 2px dashed #ccc;
+            padding-top: 2rem;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .planner {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="planner">
+        <!-- Cover Page -->
+        <div class="header">
+            <h1>Anti-Resolution Planner</h1>
+            <p class="subtitle">25 Days of Intention Without the Pressure</p>
+            <p class="date">Resolution Rebellion | January 2027</p>
+        </div>
+
+        <!-- Welcome -->
+        <div class="section">
+            <h2>Welcome, Rebel</h2>
+            <p>This planner is not about fixing yourself. It's about noticing what matters — in small, gentle ways.</p>
+            <p><strong>How to use this:</strong> Pick one prompt per day. Write as much or as little as you want. Skip days guilt-free. This is yours.</p>
+        </div>
+
+        <!-- Week 1: Permission -->
+        <div class="section">
+            <h2>Week 1: Permission (Days 1-7)</h2>
+            <p>Theme: You don't need to earn rest. You don't need to justify your pace.</p>
+            
+            <div class="prompt-box">
+                <p><strong>Day 1:</strong> What are you officially giving yourself permission to NOT do this year?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 2:</strong> What's one thing you've been doing out of obligation? What would happen if you stopped?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 3:</strong> Write yourself a permission slip for today. (Example: "I give myself permission to...")</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 4:</strong> What's your "minimum viable day"? What's the smallest version of a good day?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 5:</strong> Who in your life makes you feel like you have to perform? What would change if you didn't?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 6:</strong> What's one expectation you've been holding yourself to that no one actually asked for?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 7:</strong> Rest check: How are you <em>actually</em> doing? Not how you think you should be.</p>
+                <div class="lines"></div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Week 2: Intention -->
+        <div class="section">
+            <h2>Week 2: Intention (Days 8-14)</h2>
+            <p>Theme: Small, meaningful choices. Not grand overhauls.</p>
+            
+            <div class="prompt-box">
+                <p><strong>Day 8:</strong> What's one tiny thing that made you smile recently?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 9:</strong> If you could only focus on ONE thing this month, what would it be?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 10:</strong> What's something you're curious about but haven't explored? Why not?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 11:</strong> Describe your ideal morning in 3 sentences. No productivity hacks allowed.</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 12:</strong> What's one boundary you'd like to set this week? (Big or small)</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 13:</strong> What's something you used to love that you've abandoned? What would it take to revisit it?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 14:</strong> Mid-rebellion check: What's working? What's not? Adjust without guilt.</p>
+                <div class="lines"></div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Week 3: Reflection -->
+        <div class="section">
+            <h2>Week 3: Reflection (Days 15-21)</h2>
+            <p>Theme: Looking back with kindness, not judgment.</p>
+            
+            <div class="prompt-box">
+                <p><strong>Day 15:</strong> What's something you survived last year that you're not giving yourself credit for?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 16:</strong> Write a thank-you note to your past self. What did they handle so you didn't have to?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 17:</strong> What's a "failure" that actually redirected you somewhere better?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 18:</strong> What do you need more of? What do you need less of? Be honest.</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 19:</strong> Who makes you feel like yourself? How can you spend more time with them?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 20:</strong> What's one thing you've been tolerating? What's the smallest step to change it?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 21:</strong> If your life was a book, what would this chapter be called? Why?</p>
+                <div class="lines"></div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Week 4: Integration -->
+        <div class="section">
+            <h2>Week 4: Integration (Days 22-25)</h2>
+            <p>Theme: Carrying the rebellion forward. No pressure, just possibility.</p>
+            
+            <div class="prompt-box">
+                <p><strong>Day 22:</strong> What's one thing from this rebellion you want to keep doing?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 23:</strong> What's one thing you're ready to release?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 24:</strong> Write a letter to your future self (3 months from now). What do you hope they remember?</p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>Day 25:</strong> Final rebellion check: What does "enough" look like for you? Write it. Believe it.</p>
+                <div class="lines"></div>
+            </div>
+        </div>
+
+        <!-- Permission Slip -->
+        <div class="permission-slip">
+            <h3>🎟️ Official Permission Slip</h3>
+            <p>This certifies that <strong>_________________________</strong> is hereby granted</p>
+            <p style="font-size: 1.3rem; margin: 1rem 0;"><strong>PERMISSION TO BE ENOUGH</strong></p>
+            <p>Exactly as they are. No improvements required.</p>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;">Signed: The Rebellion | Date: _______________</p>
+        </div>
+
+        <!-- Weekly Check-In Template -->
+        <div class="page-break"></div>
+
+        <div class="section">
+            <h2>Weekly Check-In (Repeat Anytime)</h2>
+            <p>Use this template whenever you need a reset. No need to wait for January.</p>
+            
+            <div class="prompt-box">
+                <p><strong>This week I felt:</strong></p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>One thing I'm proud of:</strong></p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>One thing I need:</strong></p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>My intention for next week:</strong></p>
+                <div class="lines"></div>
+            </div>
+
+            <div class="prompt-box">
+                <p><strong>What I'm giving myself permission to skip:</strong></p>
+                <div class="lines"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Resolution Rebellion</strong> | Created by Noella Chase Designz</p>
+            <p>Lacombe, Alberta | noellachasedesignz.ca</p>
+            <p style="margin-top: 1rem; font-style: italic;">"You are already enough. This planner is just here to remind you."</p>
+        </div>
+    </div>
+</body>
+</html>

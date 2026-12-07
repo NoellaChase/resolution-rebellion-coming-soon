@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimum Viable Day Cards — Resolution Rebellion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1a1a2e;
+            --gold: #d4af37;
+            --cream: #f5f5f0;
+            --sage: #87ae73;
+            --rose: #c9a0a0;
+            --lavender: #b8a9c9;
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a6e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--sage);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--gold);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-weight: 700;
+        }
+
+        .card-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .category-rest { background: #e8f5e9; color: #2e7d32; }
+        .category-move { background: #e3f2fd; color: #1565c0; }
+        .category-create { background: #fff3e0; color: #e65100; }
+        .category-connect { background: #fce4ec; color: #c2185b; }
+        .category-notice { background: #f3e5f5; color: #7b1fa2; }
+        .category-release { background: #e0f2f1; color: #00695c; }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .card-action {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .card-time {
+            display: inline-block;
+            background: var(--cream);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .card-prompt {
+            color: var(--text-secondary);
+            font-style: italic;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--gold);
+            color: var(--text-secondary);
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 2px solid var(--gold);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Minimum Viable Day Cards</h1>
+            <p>30 small actions for when "enough" feels like too much</p>
+        </div>
+
+        <div class="intro">
+            <h2>How to Use These Cards</h2>
+            <p>Pick one card. Any card. Do the action. That's it.</p>
+            <p>These aren't about productivity — they're about presence. Each card takes 2-10 minutes and requires zero preparation.</p>
+            <p><strong>On hard days:</strong> One card is enough.<br>
+            <strong>On good days:</strong> String a few together.<br>
+            <strong>On all days:</strong> You are already doing enough.</p>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <div class="card-number">01</div>
+                <span class="card-category category-rest">Rest</span>
+                <h3 class="card-title">Five-Minute Nest</h3>
+                <p class="card-action">Make your bed, fluff one pillow, and lie down.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Rest is not a reward. It's a requirement."</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <div class="card-number">02</div>
+                <span class="card-category category-notice">Notice</span>
+                <h3 class="card-title">Window Watch</h3>
+                <p class="card-action">Look out a window for three minutes. Name three things you see.</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"The world continues without your to-do list."</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <div class="card-number">03</div>
+                <span class="card-category category-move">Move</span>
+                <h3 class="card-title">Gentle Stretch</h3>
+                <p class="card-action">Reach your arms up. Touch your toes. Roll your shoulders. Breathe.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Your body holds stories. Let it move."</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <div class="card-number">04</div>
+                <span class="card-category category-create">Create</span>
+                <h3 class="card-title">One Line</h3>
+                <p class="card-action">Write one sentence about how you feel right now. No editing.</p>
+                <span class="card-time">⏱️ 2 minutes</span>
+                <p class="card-prompt">"One true sentence is enough."</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card">
+                <div class="card-number">05</div>
+                <span class="card-category category-connect">Connect</span>
+                <h3 class="card-title">Text a Friend</h3>
+                <p class="card-action">Send one message to someone you love. Just "thinking of you."</p>
+                <span class="card-time">⏱️ 2 minutes</span>
+                <p class="card-prompt">"Connection doesn't require a long conversation."</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card">
+                <div class="card-number">06</div>
+                <span class="card-category category-release">Release</span>
+                <h3 class="card-title">Delete One Thing</h3>
+                <p class="card-action">Remove one item from your to-do list. Permanently.</p>
+                <span class="card-time">⏱️ 1 minute</span>
+                <p class="card-prompt">"Not everything deserves your energy."</p>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card">
+                <div class="card-number">07</div>
+                <span class="card-category category-rest">Rest</span>
+                <h3 class="card-title">Hot Drink Ritual</h3>
+                <p class="card-action">Make tea or coffee. Hold the warm cup. Don't multitask.</p>
+                <span class="card-time">⏱️ 10 minutes</span>
+                <p class="card-prompt">"Warmth is a form of care."</p>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card">
+                <div class="card-number">08</div>
+                <span class="card-category category-notice">Notice</span>
+                <h3 class="card-title">Name Five</h3>
+                <p class="card-action">Name five things in the room that are [your favorite color].</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"Attention is a gift you give yourself."</p>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="card">
+                <div class="card-number">09</div>
+                <span class="card-category category-move">Move</span>
+                <h3 class="card-title">Step Outside</h3>
+                <p class="card-action">Walk to your door. Step outside. Take three breaths of fresh air.</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"The world is bigger than your walls."</p>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="card">
+                <div class="card-number">10</div>
+                <span class="card-category category-create">Create</span>
+                <h3 class="card-title">Doodle</h3>
+                <p class="card-action">Draw one shape. Fill it with patterns. No artistic skill required.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Creation doesn't need to be good. It just needs to be yours."</p>
+            </div>
+
+            <!-- Card 11 -->
+            <div class="card">
+                <div class="card-number">11</div>
+                <span class="card-category category-connect">Connect</span>
+                <h3 class="card-title">Pet or Plant</h3>
+                <p class="card-action">Spend two minutes with a pet, plant, or picture of nature.</p>
+                <span class="card-time">⏱️ 2 minutes</span>
+                <p class="card-prompt">"Life connects to life. That's enough."</p>
+            </div>
+
+            <!-- Card 12 -->
+            <div class="card">
+                <div class="card-number">12</div>
+                <span class="card-category category-release">Release</span>
+                <h3 class="card-title">Close Three Tabs</h3>
+                <p class="card-action">Close three browser tabs or apps. Don't reopen them today.</p>
+                <span class="card-time">⏱️ 1 minute</span>
+                <p class="card-prompt">"Digital clutter is still clutter."</p>
+            </div>
+
+            <!-- Card 13 -->
+            <div class="card">
+                <div class="card-number">13</div>
+                <span class="card-category category-rest">Rest</span>
+                <h3 class="card-title">Power Down</h3>
+                <p class="card-action">Turn off your phone for 15 minutes. Set a timer. Walk away.</p>
+                <span class="card-time">⏱️ 15 minutes</span>
+                <p class="card-prompt">"Silence is not empty. It's full of answers."</p>
+            </div>
+
+            <!-- Card 14 -->
+            <div class="card">
+                <div class="card-number">14</div>
+                <span class="card-category category-notice">Notice</span>
+                <h3 class="card-title">Body Check</h3>
+                <p class="card-action">Close your eyes. Scan your body from toes to head. What do you notice?</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Your body speaks softly. Listen."</p>
+            </div>
+
+            <!-- Card 15 -->
+            <div class="card">
+                <div class="card-number">15</div>
+                <span class="card-category category-move">Move</span>
+                <h3 class="card-title">Dance Break</h3>
+                <p class="card-action">Play one song. Move however you want. No judgment.</p>
+                <span class="card-time">⏱️ 4 minutes</span>
+                <p class="card-prompt">"Joy doesn't need choreography."</p>
+            </div>
+
+            <!-- Card 16 -->
+            <div class="card">
+                <div class="card-number">16</div>
+                <span class="card-category category-create">Create</span>
+                <h3 class="card-title">Collage Moment</h3>
+                <p class="card-action">Cut or tear one image from a magazine. Glue it to paper. Done.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Art can be simple. It can be fast. It can be yours."</p>
+            </div>
+
+            <!-- Card 17 -->
+            <div class="card">
+                <div class="card-number">17</div>
+                <span class="card-category category-connect">Connect</span>
+                <h3 class="card-title">Voice Memo</h3>
+                <p class="card-action">Record a 30-second voice note to yourself. Say one kind thing.</p>
+                <span class="card-time">⏱️ 1 minute</span>
+                <p class="card-prompt">"Your voice can be gentle with you."</p>
+            </div>
+
+            <!-- Card 18 -->
+            <div class="card">
+                <div class="card-number">18</div>
+                <span class="card-category category-release">Release</span>
+                <h3 class="card-title">Unsubscribe</h3>
+                <p class="card-action">Unsubscribe from one email list. Free yourself from one inbox burden.</p>
+                <span class="card-time">⏱️ 2 minutes</span>
+                <p class="card-prompt">"Your attention is valuable. Guard it."</p>
+            </div>
+
+            <!-- Card 19 -->
+            <div class="card">
+                <div class="card-number">19</div>
+                <span class="card-category category-rest">Rest</span>
+                <h3 class="card-title">Cozy Corner</h3>
+                <p class="card-action">Find the softest spot in your home. Sit there for five minutes.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Comfort is not indulgence. It's restoration."</p>
+            </div>
+
+            <!-- Card 20 -->
+            <div class="card">
+                <div class="card-number">20</div>
+                <span class="card-category category-notice">Notice</span>
+                <h3 class="card-title">Gratitude Pause</h3>
+                <p class="card-action">Name one thing you're grateful for. Say why. Out loud if you can.</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"One true gratitude shifts everything."</p>
+            </div>
+
+            <!-- Card 21 -->
+            <div class="card">
+                <div class="card-number">21</div>
+                <span class="card-category category-move">Move</span>
+                <h3 class="card-title">Walk to the Mailbox</h3>
+                <p class="card-action">Walk to your mailbox or end of your hallway. Walk back. That's enough.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Movement doesn't need a destination."</p>
+            </div>
+
+            <!-- Card 22 -->
+            <div class="card">
+                <div class="card-number">22</div>
+                <span class="card-category category-create">Create</span>
+                <h3 class="card-title">Color Something</h3>
+                <p class="card-action">Color one small shape. Any color. Any shape. For two minutes.</p>
+                <span class="card-time">⏱️ 2 minutes</span>
+                <p class="card-prompt">"Color is joy you can hold."</p>
+            </div>
+
+            <!-- Card 23 -->
+            <div class="card">
+                <div class="card-number">23</div>
+                <span class="card-category category-connect">Connect</span>
+                <h3 class="card-title">Send a Heart</h3>
+                <p class="card-action">Send a heart emoji to someone. Anyone. Just because.</p>
+                <span class="card-time">⏱️ 30 seconds</span>
+                <p class="card-prompt">"Small love is still love."</p>
+            </div>
+
+            <!-- Card 24 -->
+            <div class="card">
+                <div class="card-number">24</div>
+                <span class="card-category category-release">Release</span>
+                <h3 class="card-title">Declutter One Surface</h3>
+                <p class="card-action">Clear one small surface. Don't organize the whole room. Just one spot.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"One clear space creates one clear mind."</p>
+            </div>
+
+            <!-- Card 25 -->
+            <div class="card">
+                <div class="card-number">25</div>
+                <span class="card-category category-rest">Rest</span>
+                <h3 class="card-title">Eye Rest</h3>
+                <p class="card-action">Close your eyes. Place a warm washcloth over them. Breathe for five minutes.</p>
+                <span class="card-time">⏱️ 5 minutes</span>
+                <p class="card-prompt">"Your eyes see so much. Give them darkness."</p>
+            </div>
+
+            <!-- Card 26 -->
+            <div class="card">
+                <div class="card-number">26</div>
+                <span class="card-category category-notice">Notice</span>
+                <h3 class="card-title">Sound Map</h3>
+                <p class="card-action">Sit still. Name three sounds you can hear right now.</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"The world is always singing. Tune in."</p>
+            </div>
+
+            <!-- Card 27 -->
+            <div class="card">
+                <div class="card-number">27</div>
+                <span class="card-category category-move">Move</span>
+                <h3 class="card-title">Shake It Out</h3>
+                <p class="card-action">Shake your hands. Shake your legs. Shake your whole body for 30 seconds.</p>
+                <span class="card-time">⏱️ 1 minute</span>
+                <p class="card-prompt">"Release tension like a dog shakes off water."</p>
+            </div>
+
+            <!-- Card 28 -->
+            <div class="card">
+                <div class="card-number">28</div>
+                <span class="card-category category-create">Create</span>
+                <h3 class="card-title">Write a List</h3>
+                <p class="card-action">List five things that make you smile. No order. No rules.</p>
+                <span class="card-time">⏱️ 3 minutes</span>
+                <p class="card-prompt">"Your joy is worth recording."</p>
+            </div>
+
+            <!-- Card 29 -->
+            <div class="card">
+                <div class="card-number">29</div>
+                <span class="card-category category-connect">Connect</span>
+                <h3 class="card-title">Self Hug</h3>
+                <p class="card-action">Wrap your arms around yourself. Squeeze. Hold for 10 seconds.</p>
+                <span class="card-time">⏱️ 30 seconds</span>
+                <p class="card-prompt">"You can be your own comfort."</p>
+            </div>
+
+            <!-- Card 30 -->
+            <div class="card">
+                <div class="card-number">30</div>
+                <span class="card-category category-release">Release</span>
+                <h3 class="card-title">Permission to Stop</h3>
+                <p class="card-action">You don't need to do anything right now. Read this card. That's enough.</p>
+                <span class="card-time">⏱️ 0 minutes</span>
+                <p class="card-prompt">"Stopping is also a valid choice."</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Resolution Rebellion</strong> | Created by Noella Chase Designz</p>
+            <p>Lacombe, Alberta | noellachasedesignz.ca</p>
+            <p style="margin-top: 1rem; font-style: italic;">"One small action is enough. You are enough."</p>
+        </div>
+    </div>
+</body>
+</html>

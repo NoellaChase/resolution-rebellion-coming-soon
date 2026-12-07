@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resolution Rebellion — Permission Slips</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #4d54ab;
+      --pink: #ffdddd;
+      --cream: #fff8f6;
+      --gold: #c9a227;
+      --dark: #2a2a2a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      background: #f5f0ed;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ============================================
+       PRINT SETTINGS
+       ============================================ */
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.4in;
+      }
+      body {
+        background: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+      .certificate {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 3px double var(--purple) !important;
+      }
+      .certificate::before,
+      .certificate::after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .grid-section .certificate {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+    }
+
+    /* ============================================
+       NAV / HEADER
+       ============================================ */
+    .nav {
+      background: var(--purple);
+      color: white;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .nav p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .nav-links {
+      margin-top: 0.8rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--pink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ============================================
+       SECTION HEADERS
+       ============================================ */
+    .section-header {
+      text-align: center;
+      padding: 2.5rem 1rem 1rem;
+      background: linear-gradient(180deg, var(--cream) 0%, transparent 100%);
+    }
+    .section-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--purple);
+      margin-bottom: 0.4rem;
+    }
+    .section-header p {
+      color: #666;
+      font-size: 0.9rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ============================================
+       CERTIFICATE BASE STYLES
+       ============================================ */
+    .certificate {
+      width: 8.5in;
+      height: 6.5in;
+      margin: 1.5rem auto;
+      background: var(--cream);
+      border: 3px double var(--purple);
+      position: relative;
+      padding: 0.5in;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(77,84,171,0.15);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Outer decorative border */
+    .certificate::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 1px solid var(--purple);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Corner ornaments */
+    .certificate::after {
+      content: '';
+      position: absolute;
+      top: 18px; left: 18px; right: 18px; bottom: 18px;
+      border: 1px solid var(--gold);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 14px; border-top: 3px solid var(--purple); border-left: 3px solid var(--purple); }
+    .corner-tr { top: 14px; right: 14px; border-top: 3px solid var(--purple); border-right: 3px solid var(--purple); }
+    .corner-bl { bottom: 14px; left: 14px; border-bottom: 3px solid var(--purple); border-left: 3px solid var(--purple); }
+    .corner-br { bottom: 14px; right: 14px; border-bottom: 3px solid var(--purple); border-right: 3px solid var(--purple); }
+
+    .cert-header {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 0.3rem;
+    }
+
+    .cert-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--purple);
+      margin: 0.2rem 0 0.6rem;
+      line-height: 1.1;
+    }
+
+    .cert-divider {
+      width: 180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0.5rem auto;
+    }
+
+    .cert-body {
+      font-size: 1.05rem;
+      color: #444;
+      max-width: 6in;
+      margin: 0.6rem 0;
+      line-height: 1.7;
+    }
+
+    .cert-body strong {
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .cert-name-line {
+      border-bottom: 1px solid var(--purple);
+      display: inline-block;
+      min-width: 3.5in;
+      margin: 0 0.2rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.6rem;
+      color: var(--purple);
+      padding: 0 0.3rem;
+    }
+
+    .cert-permission {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      color: var(--purple);
+      margin: 0.8rem 0;
+      letter-spacing: 1px;
+    }
+
+    .cert-footer {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      max-width: 6.5in;
+      padding: 0 0.3in;
+    }
+
+    .cert-field {
+      text-align: center;
+      flex: 1;
+    }
+    .cert-field + .cert-field { margin-left: 2rem; }
+
+    .cert-field-line {
+      border-bottom: 1px solid #888;
+      min-width: 2in;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+
+    .cert-field-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #777;
+    }
+
+    .cert-seal {
+      width: 70px;
+      height: 70px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5rem auto;
+      background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      color: var(--purple);
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 1px;
+    }
+
+    .cert-brand {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--purple);
+      opacity: 0.7;
+    }
+
+    /* Decorative stars */
+    .star {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin: 0 0.3rem;
+    }
+
+    /* ============================================
+       FULL-SIZE CERTIFICATE SECTION
+       ============================================ */
+    .fullsize-section {
+      padding-bottom: 2rem;
+    }
+
+    /* ============================================
+       GRID SECTION (4 per page)
+       ============================================ */
+    .grid-section {
+      padding: 1rem;
+    }
+
+    .grid-page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 1rem auto;
+      background: white;
+      padding: 0.35in;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 0.25in;
+      page-break-after: always;
+      break-after: page;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .grid-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .grid-cert {
+      background: var(--cream);
+      border: 2px double var(--purple);
+      position: relative;
+      padding: 0.35in 0.3in;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .grid-cert::before {
+      content: '';
+      position: absolute;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
+      border: 1px solid var(--purple);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .grid-cert .corner {
+      width: 28px;
+      height: 28px;
+    }
+    .grid-cert .corner-tl { top: 10px; left: 10px; border-top: 2px solid var(--purple); border-left: 2px solid var(--purple); }
+    .grid-cert .corner-tr { top: 10px; right: 10px; border-top: 2px solid var(--purple); border-right: 2px solid var(--purple); }
+    .grid-cert .corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid var(--purple); border-left: 2px solid var(--purple); }
+    .grid-cert .corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid var(--purple); border-right: 2px solid var(--purple); }
+
+    .grid-cert .cert-header {
+      font-size: 0.55rem;
+      letter-spacing: 2px;
+    }
+
+    .grid-cert .cert-title {
+      font-size: 1.8rem;
+      margin: 0.1rem 0 0.3rem;
+    }
+
+    .grid-cert .cert-divider {
+      width: 100px;
+      height: 1.5px;
+    }
+
+    .grid-cert .cert-body {
+      font-size: 0.75rem;
+      max-width: 100%;
+      margin: 0.3rem 0;
+      line-height: 1.5;
+    }
+
+    .grid-cert .cert-name-line {
+      min-width: 1.8in;
+      font-size: 1.1rem;
+    }
+
+    .grid-cert .cert-permission {
+      font-size: 0.95rem;
+      margin: 0.4rem 0;
+    }
+
+    .grid-cert .cert-seal {
+      width: 42px;
+      height: 42px;
+      font-size: 0.45rem;
+      margin: 0.3rem auto;
+    }
+
+    .grid-cert .cert-footer {
+      margin-top: 0.5rem;
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .grid-cert .cert-field + .cert-field { margin-left: 0.8rem; }
+    .grid-cert .cert-field-line { min-width: 1in; }
+    .grid-cert .cert-field-label { font-size: 0.55rem; letter-spacing: 1px; }
+
+    .grid-cert .cert-brand {
+      position: static;
+      margin-top: 0.3rem;
+      font-size: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================
+       COVER PAGE
+       ============================================ */
+    .cover {
+      width: 8.5in;
+      height: 11in;
+      margin: 1rem auto;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--pink) 100%);
+      border: 4px double var(--purple);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1in;
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 16px; left: 16px; right: 16px; bottom: 16px;
+      border: 1px solid var(--purple);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .cover-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      color: var(--purple);
+      letter-spacing: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .cover-subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--purple);
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-desc {
+      font-size: 1rem;
+      color: #555;
+      max-width: 5.5in;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .cover-list {
+      text-align: left;
+      display: inline-block;
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 2;
+    }
+
+    .cover-list li {
+      list-style: none;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .cover-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .cover-footer {
+      position: absolute;
+      bottom: 0.6in;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      color: var(--purple);
+      letter-spacing: 3px;
+      opacity: 0.7;
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media screen and (max-width: 900px) {
+      .certificate,
+      .grid-page,
+      .cover {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+      }
+      .certificate {
+        padding: 1.5rem 1rem;
+      }
+      .grid-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 1rem;
+      }
+      .cert-title { font-size: 2.2rem; }
+      .cert-permission { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<div class="nav no-print">
+  <h1>✦ Resolution Rebellion ✦</h1>
+  <p>Official Permission Slips — Print, Personalize, and Reclaim Your Year</p>
+  <div class="nav-links">
+    <a href="#cover">Cover</a>
+    <a href="#fullsize">Full Size (1 per page)</a>
+    <a href="#grid">Grid (4 per page)</a>
+  </div>
+</div>
+
+<!-- ==================== COVER ==================== -->
+<div id="cover" class="cover">
+  <div class="cover-title">RESOLUTION REBELLION</div>
+  <div class="cover-subtitle">Permission Slips</div>
+  <div class="cover-desc">
+    This collection certifies your sacred right to opt out of the pressure,
+    the hustle, and the endless pursuit of perfection. You are hereby granted
+    official permission to be human.
+  </div>
+  <ul class="cover-list">
+    <li>12 beautifully designed certificates</li>
+    <li>Full-size format for framing</li>
+    <li>Compact grid format for sharing</li>
+    <li>Print on cardstock for best results</li>
+  </ul>
+  <div class="cover-footer">NOELLA CHASE DESIGNZ</div>
+</div>
+
+<!-- ==================== FULL SIZE ==================== -->
+<div id="fullsize" class="fullsize-section">
+  <div class="section-header no-print">
+    <h2>Full-Size Certificates</h2>
+    <p>One certificate per page — perfect for framing or gifting</p>
+  </div>
+
+  <!-- 1. Rest -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Rest</div>
+    <div class="cert-body">
+      Without guilt. Without apology. Without a to-do list waiting.<br>
+      <span class="star">✦</span> Your worth is not measured by your output. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 2. Quit -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Quit</div>
+    <div class="cert-body">
+      The thing that drains you. The commitment that no longer fits.<br>
+      The path that isn't yours. Walk away with your head held high.<br>
+      <span class="star">✦</span> Quitting is not failure — it's discernment. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 3. Say No -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Say No</div>
+    <div class="cert-body">
+      To the invitation that feels like obligation. To the favor that costs too much.<br>
+      To the "quick ask" that steals your evening. No is a complete sentence.<br>
+      <span class="star">✦</span> Your time is not community property. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 4. Be Boring -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Be Boring</div>
+    <div class="cert-body">
+      To have a weekend with no plans. To eat the same meal three days in a row.<br>
+      To find joy in the ordinary. Not every moment needs to be Instagram-worthy.<br>
+      <span class="star">✦</span> Boring is just another word for peaceful. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 5. Not Optimize -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Not Optimize</div>
+    <div class="cert-body">
+      Every hour of your day. Your sleep schedule. Your morning routine.<br>
+      Your hobbies. Some things are meant to be enjoyed, not engineered.<br>
+      <span class="star">✦</span> You are not a machine to be fine-tuned. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 6. Change Their Mind -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Change Their Mind</div>
+    <div class="cert-body">
+      About the goal. The relationship. The career. The opinion you held firmly last year.<br>
+      Growth is not hypocrisy — it's evidence you're paying attention.<br>
+      <span class="star">✦</span> You owe nothing to your former self's expectations. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 7. Take a Break -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Take a Break</div>
+    <div class="cert-body">
+      From the project. The diet. The news. The group chat. The grind.<br>
+      Step back before you break. The world will keep spinning.<br>
+      <span class="star">✦</span> Pausing is not the same as stopping. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 8. Not Have It All Together -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Not Have It All Together</div>
+    <div class="cert-body">
+      To have laundry on the chair. To forget the appointment. To feel uncertain.<br>
+      To be a beautiful work in progress. Nobody has it all together — some just hide it better.<br>
+      <span class="star">✦</span> Messy is not the opposite of worthy. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 9. Do Less -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Do Less</div>
+    <div class="cert-body">
+      Fewer goals. Smaller lists. Less hustle. More being.<br>
+      You don't need to earn your existence through productivity.<br>
+      <span class="star">✦</span> Enough is a decision, not a destination. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 10. Start Over -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Start Over</div>
+    <div class="cert-body">
+      On Monday. On January 1st. At 3pm on a Tuesday. Whenever you need to.<br>
+      Fresh starts are not reserved for the new year — they're your birthright.<br>
+      <span class="star">✦</span> Every moment is a chance to begin again. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 11. Be Unsure -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Be Unsure</div>
+    <div class="cert-body">
+      About the next step. The big decision. The path forward.<br>
+      You don't need all the answers to take the first step. Faith grows in the unknown.<br>
+      <span class="star">✦</span> Not knowing is not the same as not trying. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+
+  <!-- 12. Just Be -->
+  <div class="certificate">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="cert-header">Resolution Rebellion Official Document</div>
+    <div class="cert-title">Permission Slip</div>
+    <div class="cert-divider"></div>
+    <div class="cert-body">
+      This certifies that <span class="cert-name-line">&nbsp;</span><br>
+      has been officially granted permission to
+    </div>
+    <div class="cert-permission">Just Be</div>
+    <div class="cert-body">
+      Exactly who you are, where you are, with what you have.<br>
+      No fixing. No improving. No striving. Just presence. Just peace. Just you.<br>
+      <span class="star">✦</span> You are already enough. This slip just makes it official. <span class="star">✦</span>
+    </div>
+    <div class="cert-seal">OFFICIAL<br>SEAL</div>
+    <div class="cert-footer">
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Date</div>
+      </div>
+      <div class="cert-field">
+        <div class="cert-field-line"></div>
+        <div class="cert-field-label">Signature</div>
+      </div>
+    </div>
+    <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+  </div>
+</div>
+
+<!-- ==================== GRID (4 per page) ==================== -->
+<div id="grid" class="grid-section">
+  <div class="section-header no-print">
+    <h2>Compact Certificates</h2>
+    <p>Four per page — perfect for sharing, journaling, or wallet-sized keepsakes</p>
+  </div>
+
+  <!-- Grid Page 1: Rest, Quit, Say No, Be Boring -->
+  <div class="grid-page">
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Rest</div>
+      <div class="cert-body">
+        Without guilt. Without apology. Without a to-do list waiting.<br>
+        <span class="star">✦</span> Your worth is not measured by your output. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Quit</div>
+      <div class="cert-body">
+        The thing that drains you. The commitment that no longer fits.<br>
+        <span class="star">✦</span> Quitting is not failure — it's discernment. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Say No</div>
+      <div class="cert-body">
+        To the invitation that feels like obligation. To the favor that costs too much.<br>
+        <span class="star">✦</span> Your time is not community property. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Be Boring</div>
+      <div class="cert-body">
+        To have a weekend with no plans. To find joy in the ordinary.<br>
+        <span class="star">✦</span> Boring is just another word for peaceful. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+  </div>
+
+  <!-- Grid Page 2: Not Optimize, Change Their Mind, Take a Break, Not Have It All Together -->
+  <div class="grid-page">
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Not Optimize</div>
+      <div class="cert-body">
+        Every hour of your day. Your sleep schedule. Your hobbies.<br>
+        <span class="star">✦</span> You are not a machine to be fine-tuned. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Change Their Mind</div>
+      <div class="cert-body">
+        About the goal. The relationship. The career. The opinion you held firmly last year.<br>
+        <span class="star">✦</span> You owe nothing to your former self's expectations. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Take a Break</div>
+      <div class="cert-body">
+        From the project. The diet. The news. The grind.<br>
+        <span class="star">✦</span> Pausing is not the same as stopping. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Not Have It All Together</div>
+      <div class="cert-body">
+        To have laundry on the chair. To forget the appointment. To feel uncertain.<br>
+        <span class="star">✦</span> Messy is not the opposite of worthy. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+  </div>
+
+  <!-- Grid Page 3: Do Less, Start Over, Be Unsure, Just Be -->
+  <div class="grid-page">
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Do Less</div>
+      <div class="cert-body">
+        Fewer goals. Smaller lists. Less hustle. More being.<br>
+        <span class="star">✦</span> Enough is a decision, not a destination. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Start Over</div>
+      <div class="cert-body">
+        On Monday. On January 1st. At 3pm on a Tuesday. Whenever you need to.<br>
+        <span class="star">✦</span> Every moment is a chance to begin again. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Be Unsure</div>
+      <div class="cert-body">
+        About the next step. The big decision. The path forward.<br>
+        <span class="star">✦</span> Not knowing is not the same as not trying. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+
+    <div class="grid-cert">
+      <div class="corner corner-tl"></div>
+      <div class="corner corner-tr"></div>
+      <div class="corner corner-bl"></div>
+      <div class="corner corner-br"></div>
+      <div class="cert-header">Resolution Rebellion Official Document</div>
+      <div class="cert-title">Permission Slip</div>
+      <div class="cert-divider"></div>
+      <div class="cert-body">
+        This certifies that <span class="cert-name-line">&nbsp;</span><br>
+        has been officially granted permission to
+      </div>
+      <div class="cert-permission">Just Be</div>
+      <div class="cert-body">
+        Exactly who you are, where you are, with what you have.<br>
+        <span class="star">✦</span> You are already enough. This slip just makes it official. <span class="star">✦</span>
+      </div>
+      <div class="cert-seal">OFFICIAL<br>SEAL</div>
+      <div class="cert-footer">
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Date</div>
+        </div>
+        <div class="cert-field">
+          <div class="cert-field-line"></div>
+          <div class="cert-field-label">Signature</div>
+        </div>
+      </div>
+      <div class="cert-brand">RESOLUTION REBELLION — NOELLA CHASE DESIGNZ</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

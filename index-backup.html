@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolution Rebellion — 25 Days of Intention Without the Pressure</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HP6K5HQ2Z1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HP6K5HQ2Z1');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #5b21b6;
+            --primary-light: #a78bfa;
+            --secondary: #1e1b4b;
+            --secondary-dark: #0f0e1a;
+            --cream: #020617;
+            --cream-dark: #0f172a;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: rgba(124, 58, 237, 0.15);
+            --shadow-strong: rgba(124, 58, 237, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Scroll Animation Base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.25rem 2.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.75rem 2.5rem;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-logo {
+            height: 36px;
+            width: auto;
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1002;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px var(--shadow-strong);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+        }
+
+        .theme-option {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .theme-option.active {
+            opacity: 1;
+        }
+
+        /* Light Mode Variables */
+        body.light-mode {
+            --primary: #4d54ab;
+            --primary-dark: #3a4090;
+            --primary-light: #6b71c4;
+            --secondary: #e8e6f0;
+            --secondary-dark: #d0cee0;
+            --cream: #f8f7fa;
+            --cream-dark: #f0eff5;
+            --text: #1a1a2e;
+            --text-light: #4a4a6a;
+            --text-muted: #7a7a9a;
+            --white: #ffffff;
+            --shadow: rgba(77, 84, 171, 0.08);
+            --shadow-strong: rgba(77, 84, 171, 0.15);
+        }
+
+        body.light-mode .hero {
+            background: linear-gradient(135deg, #f8f7fa 0%, #e8e6f0 50%, #f8f7fa 100%);
+        }
+
+        body.light-mode .hero::before {
+            background: radial-gradient(circle, rgba(77, 84, 171, 0.1) 0%, transparent 70%);
+            opacity: 0.6;
+        }
+
+        body.light-mode .hero::after {
+            background: radial-gradient(circle, rgba(77, 84, 171, 0.05) 0%, transparent 70%);
+            opacity: 0.4;
+        }
+
+        body.light-mode .story-section,
+        body.light-mode .timeline-section,
+        body.light-mode .faq-section {
+            background: linear-gradient(135deg, #f8f7fa 0%, #ffffff 100%);
+        }
+
+        body.light-mode .features-section {
+            background: #ffffff;
+        }
+
+        body.light-mode .about-section {
+            background: linear-gradient(135deg, #e8e6f0 0%, #f8f7fa 100%);
+        }
+
+        body.light-mode .story-card,
+        body.light-mode .feature-card,
+        body.light-mode .timeline-content,
+        body.light-mode .faq-item,
+        body.light-mode .problem-card {
+            background: #ffffff;
+            border: 1px solid #e8e6f0;
+            box-shadow: 0 4px 20px rgba(77, 84, 171, 0.06);
+        }
+
+        body.light-mode .story-phone {
+            background: #ffffff;
+            border: 8px solid #1a1a2e;
+        }
+
+        body.light-mode .story-phone-screen {
+            background: linear-gradient(135deg, #f8f7fa 0%, #e8e6f0 100%);
+        }
+
+        body.light-mode .phone-line {
+            background: rgba(77, 84, 171, 0.1);
+        }
+
+        body.light-mode .hero-badge {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1px solid #e8e6f0;
+        }
+
+        body.light-mode .story-label,
+        body.light-mode .about-label,
+        body.light-mode .timeline-week {
+            background: #e8e6f0;
+            color: var(--primary);
+        }
+
+        body.light-mode .cta-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary-dark));
+            z-index: 1001;
+            transition: width 0.1s ease;
+            width: 0%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 160px 2rem 100px;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.3) 0%, transparent 70%);
+            opacity: 0.8;
+            pointer-events: none;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.15) 0%, transparent 70%);
+            opacity: 0.4;
+            pointer-events: none;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--primary-light);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px var(--shadow);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-family: 'PT Serif', serif;
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            box-shadow: 0 8px 30px var(--shadow-strong);
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--shadow-strong);
+        }
+
+        .hero-cta-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--primary);
+            padding: 1.25rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+
+        .hero-cta-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Story Sections */
+        .story-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        }
+
+        .story-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .story-content.reverse {
+            direction: rtl;
+        }
+
+        .story-content.reverse > * {
+            direction: ltr;
+        }
+
+        .story-text {
+            max-width: 500px;
+        }
+
+        .story-label {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .story-body {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .story-body strong {
+            color: var(--primary);
+        }
+
+        .story-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            max-width: 400px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .story-card-text {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .story-image {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .story-phone {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 25px 80px var(--shadow-strong);
+            border: 8px solid #312e81;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .phone-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(77, 84, 171, 0.1);
+        }
+
+        .phone-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .phone-sender {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .phone-subject {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .phone-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .phone-line {
+            height: 12px;
+            background: rgba(124, 58, 237, 0.15);
+            border-radius: 6px;
+        }
+
+        .phone-line.short { width: 60%; }
+        .phone-line.medium { width: 80%; }
+        .phone-line.long { width: 100%; }
+
+        .phone-cta {
+            margin-top: auto;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 120px 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            color: rgba(255,255,255,0.05);
+            line-height: 1;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: white;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Features Grid */
+        .features-section {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            padding: 100px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary-dark));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            padding: 100px 0;
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary-dark));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 4px var(--secondary);
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px var(--shadow);
+            max-width: 350px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .timeline-week {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--primary-light);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about-section {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            padding: 100px 0;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+        }
+
+        .about-image img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--white);
+            box-shadow: 0 15px 40px var(--shadow-strong);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-label {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--primary-light);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .about-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-bio {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .about-social a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .about-social a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            padding: 100px 0;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .faq-item {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .faq-question {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-badge {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.2);
+            color: var(--primary-light);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 1.25rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .cta-price {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .story-content.reverse {
+                direction: ltr;
+            }
+
+            .story-title {
+                font-size: 2.2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .about-image img {
+                width: 200px;
+                height: 200px;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-cta, .hero-cta-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-title {
+                font-size: 2.5rem;
+            }
+
+            .quote-text {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">
+        <span class="theme-option active" id="darkLabel">Dark</span>
+        <span>/</span>
+        <span class="theme-option" id="lightLabel">Light</span>
+    </button>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-brand">
+            <img src="assets/logo.png" alt="Noella Chase Designz" class="nav-logo">
+            Resolution Rebellion
+        </div>
+        <div class="nav-links">
+            <a href="#story">The Story</a>
+            <a href="#solution">Solution</a>
+            <a href="#inside">Inside</a>
+            <a href="#journey">Journey</a>
+            <a href="#about">About</a>
+            <a href="#buy" class="nav-cta">Join $9.99</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge reveal">🎉 Launching January 1, 2027</div>
+        <h1 class="hero-title reveal reveal-delay-1">Resolution Rebellion</h1>
+        <p class="hero-subtitle reveal reveal-delay-2">25 Days of Intention Without the Pressure</p>
+        <p class="hero-text reveal reveal-delay-2">
+            What if this year, you didn't need to transform? What if you just needed permission to be intentional — without the hustle?
+        </p>
+        <div class="hero-cta-group reveal reveal-delay-3">
+            <a href="#story" class="hero-cta">Start the Story</a>
+            <a href="#inside" class="hero-cta-secondary">See What's Inside</a>
+        </div>
+        <div class="scroll-indicator reveal reveal-delay-4">
+            <span>Scroll to begin</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Story Section 1: The Problem -->
+    <section class="story-section" id="story" style="background: var(--white);">
+        <div class="story-content">
+            <div class="story-text reveal">
+                <div class="story-label">Chapter 1</div>
+                <h2 class="story-title">The January Trap</h2>
+                <p class="story-body">
+                    It's December 31st. You're scrolling through Instagram, watching everyone post their "new year, new me" declarations. The pressure builds.
+                </p>
+                <p class="story-body">
+                    <strong>By January 3rd</strong>, you've bought the planner, downloaded three productivity apps, and announced your goals to anyone who'll listen.
+                </p>
+                <p class="story-body">
+                    <strong>By January 15th</strong>, you're exhausted. The planner is untouched. The apps are deleted. And you feel like you've already failed the year.
+                </p>
+            </div>
+            <div class="story-visual reveal reveal-delay-2">
+                <div class="story-phone">
+                    <div class="story-phone-screen">
+                        <div class="phone-header">
+                            <div class="phone-avatar">N</div>
+                            <div>
+                                <div class="phone-sender">Noella Chase</div>
+                                <div class="phone-subject">Day 1: Permission to Not Transform</div>
+                            </div>
+                        </div>
+                        <div class="phone-body">
+                            <div class="phone-line long"></div>
+                            <div class="phone-line medium"></div>
+                            <div class="phone-line short"></div>
+                            <div class="phone-line long"></div>
+                            <div class="phone-line medium"></div>
+                            <div style="height: 20px;"></div>
+                            <div class="phone-line short"></div>
+                            <div class="phone-line medium"></div>
+                        </div>
+                        <div class                        <div class="phone-cta">Open Your Permission Slip →</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <p class="quote-text reveal">"I didn't set a single goal last year. I just gave myself permission to be enough. It was the most productive year of my life — because I finally stopped measuring productivity."</p>
+        <p class="quote-author reveal reveal-delay-1">— Noella Chase, Creator</p>
+    </section>
+
+    <!-- Story Section 2: The Solution -->
+    <section class="story-section" id="solution" style="background: var(--cream);">
+        <div class="story-content reverse">
+            <div class="story-text reveal">
+                <div class="story-label">Chapter 2</div>
+                <h2 class="story-title">The Rebellion Begins</h2>
+                <p class="story-body">
+                    What if instead of transforming yourself, you just gave yourself <strong>permission</strong>? Permission to quit, to rest, to be boring, to say no.
+                </p>
+                <p class="story-body">
+                    Resolution Rebellion isn't about doing more. It's about <strong>releasing the pressure</strong> to do anything at all.
+                </p>
+                <p class="story-body">
+                    Each morning, you'll open an email that feels like a warm hug from a friend who gets it. No guilt. No hustle. Just gentle intention.
+                </p>
+            </div>
+            <div class="story-visual reveal reveal-delay-2">
+                <div class="story-card">
+                    <div class="story-card-icon">✨</div>
+                    <h3 class="story-card-title">Today's Permission Slip</h3>
+                    <p class="story-card-text" style="font-style: italic; margin-bottom: 1rem;">"I give myself permission to not have a perfect morning routine."</p>
+                    <p class="story-card-text">✓ Official certificate included<br>✓ Frame it, post it, own it<br>✓ Valid for today and forever</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="inside">
+        <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 2rem;">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <div class="story-label reveal">What's Inside</div>
+                <h2 class="story-title reveal reveal-delay-1" style="text-align: center;">Your Rebellion Toolkit</h2>
+                <p class="story-body reveal reveal-delay-2" style="text-align: center; max-width: 600px; margin: 0 auto;">Everything you need to rebel against resolution culture — beautifully designed, ready to use.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon">✉️</div>
+                    <h3 class="feature-title">25 Daily Emails</h3>
+                    <p class="feature-text">One email each day with an intention card, tiny action, reality check, and journal prompt.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon">📔</div>
+                    <h3 class="feature-title">Anti-Resolution Planner</h3>
+                    <p class="feature-text">Beautiful PDF planner for GoodNotes, Notability, or print. Monthly "enoughness" check-ins.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">12 Permission Slips</h3>
+                    <p class="feature-text">Printable certificates: Permission to Quit, Rest, Be Boring, and more. Frame them, own them.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">🎴</div>
+                    <h3 class="feature-title">Minimum Viable Day Cards</h3>
+                    <p class="feature-text">30 digital cards for overwhelmed days. "One shower, one meal, one breath" — because that's enough.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon">🖼</div>
+                    <h3 class="feature-title">Rebellion Manifesto</h3>
+                    <p class="feature-text">Beautiful typographic wall art. Multiple sizes for phone, desktop, and print.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-2">
+                    <div class="feature-icon">🎵</div>
+                    <h3 class="feature-title">Audio Companion</h3>
+                    <p class="feature-text">5 short audio reflections (5-10 min each), one per week. Noella's voice, reading weekly themes.</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Private Community</h3>
+                    <p class="feature-text">Access to the Rebellion Telegram channel. Weekly check-ins, share wins together.</p>
+                </div>
+                <div class="feature-card reveal reveal-delay-1">
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Quarterly Resets</h3>
+                    <p class="feature-text">Every 3 months, a fresh email with new printable and audio. The rebellion continues all year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="journey">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <div class="story-label reveal">The Journey</div>
+            <h2 class="story-title reveal reveal-delay-1" style="text-align: center;">Your 25-Day Path</h2>
+            <p class="story-body reveal reveal-delay-2" style="text-align: center; max-width: 600px; margin: 0 auto;">Five weeks of intentional rebellion, one gentle step at a time.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 1</div>
+                    <h3 class="timeline-title">The Anti-Resolution Manifesto</h3>
+                    <p class="timeline-text">Your "I Am Already Enough" certificate. The problem with resolutions. Setting intentions vs. goals.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 2</div>
+                    <h3 class="timeline-title">Small Shifts, Big Impact</h3>
+                    <p class="timeline-text">The 5-minute morning ritual. One thing to say no to. The "good enough" standard.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 3</div>
+                    <h3 class="timeline-title">When the Hype Fades</h3>
+                    <p class="timeline-text">February is coming (and that's okay). The "I quit and that's fine" slip. Reclaiming rest as radical.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 4</div>
+                    <h3 class="timeline-title">Intention, Not Intensity</h3>
+                    <p class="timeline-text">The 1% better myth. Building systems, not goals. Celebrating small wins (really small).</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-week">Week 5</div>
+                    <h3 class="timeline-title">Carrying It Forward</h3>
+                    <p class="timeline-text">Your personal manifesto. What to do when March feels like January. Graduation certificate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="about-image reveal">
+                <img src="assets/noella-photo.jpg" alt="Noella Chase">
+            </div>
+            <div class="about-text reveal reveal-delay-1">
+                <div class="about-label">Meet Your Guide</div>
+                <h2 class="about-name">Noella Chase</h2>
+                <p class="about-role">Creator of Noella Chase Designz</p>
+                <p class="about-bio">
+                    Hi, I'm Noella — resin artist, digital creator, and firm believer that rest is productive. I created Resolution Rebellion because I was exhausted by the annual pressure to reinvent myself.
+                </p>
+                <p class="about-bio">
+                    When I'm not making art or writing permission slips, you'll find me in Lacombe, Alberta, probably drinking tea and ignoring my to-do list.
+                </p>
+                <div class="about-social">
+                    <a href="https://instagram.com/noellamchase" target="_blank">Instagram</a>
+                    <a href="https://noellachasedesignz.ca" target="_blank">Website</a>
+                    <a href="https://pinterest.com/nmcdesignz" target="_blank">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <div class="story-label reveal">Questions</div>
+            <h2 class="story-title reveal reveal-delay-1" style="text-align: center;">You've Got Questions</h2>
+            <p class="story-body reveal reveal-delay-2" style="text-align: center; max-width: 600px; margin: 0 auto;">I've got answers. No pressure, no guilt — that's the rebellion way.</p>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item reveal">
+                <p class="faq-question">When does it start?</p>
+                <p class="faq-answer">January 1, 2027. But you can join anytime — you'll get all 25 days delivered to your inbox, starting from Day 1.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <p class="faq-question">What if I miss a day?</p>
+                <p class="faq-answer">No problem. The emails don't expire. Catch up when you can, or skip ahead. This isn't school — there's no failing the rebellion.</p>
+            </div>
+            <div class="faq-item reveal">
+                <p class="faq-question">Is this really worth $9.99?</p>
+                <p class="faq-answer">For less than the price of a journal, you get: 25 guided emails, a printable planner, 12 permission slips, 30 day cards, wall art, 5 audio reflections, community access, AND quarterly resets all year.</p>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <p class="faq-question">What if I hate it?</p>
+                <p class="faq-answer">Email me within 7 days for a full refund. No questions, no guilt — that's the rebellion way.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="buy">
+        <div class="cta-badge reveal">🎉 Launch Special</div>
+        <h2 class="cta-title reveal reveal-delay-1">Join the Rebellion</h2>
+        <p class="cta-text reveal reveal-delay-2">
+            Stop optimizing. Start living.<br>
+            25 days of intention, not intensity.
+        </p>
+        <a href="#" class="cta-button reveal reveal-delay-3" onclick="alert('Stripe payment coming soon!')">Get Started for $9.99</a>
+        <p class="cta-price reveal reveal-delay-3">One-time payment. Lifetime access. Year of support.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2027 Noella Chase Designz. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Made with rebellion in Lacombe, Alberta.</p>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        // Progress bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const darkLabel = document.getElementById('darkLabel');
+        const lightLabel = document.getElementById('lightLabel');
+        const body = document.body;
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            body.classList.add('light-mode');
+            darkLabel.classList.remove('active');
+            lightLabel.classList.add('active');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                darkLabel.classList.remove('active');
+                lightLabel.classList.add('active');
+                localStorage.setItem('theme', 'light');
+            } else {
+                lightLabel.classList.remove('active');
+                darkLabel.classList.add('active');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
