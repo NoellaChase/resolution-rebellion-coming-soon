@@ -218,11 +218,11 @@
             <h2>Be the First to Know</h2>
             <p>Drop your email and I'll let you know the moment the Resolution Rebellion is ready. No spam, just a heads up.</p>
             
-            <form id="notifyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <form id="notifyForm" action="https://docs.google.com/forms/d/e/1FAIpQLSd1M3uDvruT8ncA3f37/formResponse" method="POST" target="_blank" onsubmit="showSuccess()">
                 <div class="form-group">
                     <input 
                         type="email" 
-                        name="email" 
+                        name="entry.1234567890" 
                         placeholder="your@email.com" 
                         required
                         id="emailInput"
@@ -253,18 +253,15 @@
     </div>
 
     <script>
-        // Simple form handling - replace with your actual form endpoint
-        document.getElementById('notifyForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // For now, just show success message
-            // In production, connect to your email service (ConvertKit, Mailchimp, etc.)
+        function showSuccess() {
             document.getElementById('successMessage').classList.add('show');
             document.getElementById('emailInput').value = '';
             
-            // TODO: Connect to your email marketing platform
-            // Options: ConvertKit, Mailchimp, MailerLite, or Google Forms
-        });
+            // Reset form after 3 seconds
+            setTimeout(function() {
+                document.getElementById('successMessage').classList.remove('show');
+            }, 5000);
+        }
     </script>
 </body>
 </html>
