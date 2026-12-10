@@ -3,16 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to the Rebellion — Resolution Rebellion</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HP6K5HQ2Z1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-HP6K5HQ2Z1');
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Welcome to the Unresolution — New Year's FOMO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -21,18 +13,22 @@
         }
 
         :root {
-            --navy: #1a1a2e;
-            --gold: #d4af37;
-            --cream: #f5f5f0;
-            --sage: #87ae73;
-            --text-primary: #1a1a2e;
-            --text-secondary: #5a5a6e;
+            --primary: #4d54ab;
+            --primary-dark: #3d4499;
+            --primary-light: #6b71c4;
+            --secondary: #e8e6f0;
+            --cream: #f8f7fa;
+            --text: #1a1a2e;
+            --text-light: #4a4a6a;
+            --text-muted: #7a7a9a;
+            --white: #ffffff;
+            --gold: #c9a227;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, var(--navy) 0%, #16213e 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 50%, var(--cream) 100%);
+            color: var(--text);
             line-height: 1.7;
             min-height: 100vh;
             display: flex;
@@ -63,23 +59,23 @@
             font-family: 'Playfair Display', serif;
             font-size: 3rem;
             margin-bottom: 1rem;
-            color: var(--gold);
+            color: var(--primary);
         }
 
         .subtitle {
             font-size: 1.3rem;
             margin-bottom: 3rem;
-            opacity: 0.9;
+            color: var(--text-light);
         }
 
         .next-steps {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
+            background: var(--white);
+            border: 2px solid var(--secondary);
             border-radius: 20px;
             padding: 3rem;
             margin: 2rem 0;
             text-align: left;
-            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 20px rgba(77, 84, 171, 0.08);
         }
 
         .next-steps h2 {
@@ -87,7 +83,7 @@
             font-size: 1.8rem;
             margin-bottom: 2rem;
             text-align: center;
-            color: var(--gold);
+            color: var(--primary);
         }
 
         .step {
@@ -98,8 +94,8 @@
         }
 
         .step-number {
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--primary);
+            color: var(--white);
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -114,25 +110,25 @@
         .step-content h3 {
             font-size: 1.2rem;
             margin-bottom: 0.5rem;
-            color: white;
+            color: var(--text);
         }
 
         .step-content p {
-            opacity: 0.85;
+            color: var(--text-light);
             font-size: 1rem;
         }
 
         .email-highlight {
-            background: rgba(212, 175, 55, 0.2);
+            background: rgba(77, 84, 171, 0.1);
             padding: 0.2rem 0.5rem;
             border-radius: 4px;
             font-weight: 600;
-            color: var(--gold);
+            color: var(--primary);
         }
 
         .cta-box {
-            background: var(--gold);
-            color: var(--navy);
+            background: var(--primary);
+            color: var(--white);
             padding: 2rem;
             border-radius: 16px;
             margin: 3rem 0;
@@ -148,45 +144,46 @@
         .cta-box p {
             margin-bottom: 1.5rem;
             font-size: 1.1rem;
+            opacity: 0.9;
         }
 
         .cta-button {
             display: inline-block;
-            background: var(--navy);
-            color: white;
+            background: var(--white);
+            color: var(--primary);
             padding: 1rem 2.5rem;
             font-size: 1.1rem;
             font-weight: 600;
             border-radius: 10px;
             text-decoration: none;
             transition: all 0.3s ease;
-            border: 2px solid var(--navy);
+            border: 2px solid var(--white);
         }
 
         .cta-button:hover {
             background: transparent;
-            color: var(--navy);
+            color: var(--white);
         }
 
         .share-section {
             margin: 3rem 0;
             padding: 2rem;
-            background: rgba(255,255,255,0.05);
+            background: var(--white);
             border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 2px solid var(--secondary);
         }
 
         .share-section h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
             margin-bottom: 1rem;
-            color: var(--gold);
+            color: var(--primary);
         }
 
         .share-text {
             font-size: 1.1rem;
             margin-bottom: 1.5rem;
-            opacity: 0.9;
+            color: var(--text-light);
         }
 
         .share-buttons {
@@ -232,69 +229,69 @@
         }
 
         .share-email {
-            background: var(--sage);
-            border-color: var(--sage);
+            background: var(--primary);
+            border-color: var(--primary);
             color: white;
         }
 
         .share-email:hover {
             background: transparent;
-            color: var(--sage);
+            color: var(--primary);
         }
 
         .manifesto-preview {
-            background: rgba(255,255,255,0.05);
+            background: var(--white);
             border-radius: 16px;
             padding: 2rem;
             margin: 2rem 0;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 2px solid var(--secondary);
         }
 
         .manifesto-preview h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.5rem;
-            color: var(--gold);
+            color: var(--primary);
             margin-bottom: 1rem;
         }
 
         .manifesto-text {
-            font-family: 'Playfair Display', serif;
+            font-family: 'PT Serif', serif;
             font-size: 1.3rem;
             font-style: italic;
             line-height: 1.6;
-            color: white;
+            color: var(--text);
         }
 
         .countdown {
             margin: 2rem 0;
             padding: 1.5rem;
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(77, 84, 171, 0.05);
             border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 2px solid var(--secondary);
         }
 
         .countdown h3 {
             font-family: 'Playfair Display', serif;
             font-size: 1.3rem;
-            color: var(--gold);
+            color: var(--primary);
             margin-bottom: 0.5rem;
         }
 
         .countdown-text {
             font-size: 1.1rem;
-            opacity: 0.9;
+            color: var(--text-light);
         }
 
         footer {
             margin-top: 4rem;
             padding: 2rem;
             text-align: center;
-            opacity: 0.7;
+            color: var(--text-muted);
             font-size: 0.9rem;
         }
 
         footer a {
-            color: var(--gold);
+            color: var(--primary);
             text-decoration: none;
         }
 
@@ -327,7 +324,7 @@
 <body>
     <div class="container">
         <div class="success-icon">🎉</div>
-        <h1>Welcome to the Rebellion</h1>
+        <h1>Welcome to the Unresolution</h1>
         <p class="subtitle">You've just given yourself the best gift: permission.</p>
 
         <div class="next-steps">
@@ -345,15 +342,15 @@
                 <div class="step-number">2</div>
                 <div class="step-content">
                     <h3>Download Your Toolkit</h3>
-                    <p>Inside the welcome email, you'll find links to download your Anti-Resolution Planner, Permission Slips, and Minimum Viable Day Cards.</p>
+                    <p>Your digital products are ready! Download your Permission Slips, Un-Resolution Planner, and Daily Mindset Cards below.</p>
                 </div>
             </div>
 
             <div class="step">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                    <h3>Join the Community</h3>
-                    <p>Get access to the private Telegram channel where rebels share their wins, post their permission slips, and remind each other that enough is enough.</p>
+                    <h3>Check Your Email</h3>
+                    <p>Your welcome email with all download links is on its way. If you don't see it in a few minutes, check your spam folder.</p>
                 </div>
             </div>
 
@@ -361,13 +358,13 @@
                 <div class="step-number">4</div>
                 <div class="step-content">
                     <h3>Day 1 Arrives January 1</h3>
-                    <p>Your first rebellion email lands at 8:00 AM. No pressure to start then — the emails don't expire. Begin when you're ready.</p>
+                    <p>Your first un-resolution email lands at 8:00 AM. No pressure to start then — the emails don't expire. Begin when you're ready.</p>
                 </div>
             </div>
         </div>
 
         <div class="manifesto-preview">
-            <h3>Your Rebellion Manifesto</h3>
+            <h3>Your Un-Resolution Manifesto</h3>
             <p class="manifesto-text">"I will not optimize my way into a life I don't recognize. I am already enough. This year, I choose intention over intensity."</p>
         </div>
 
@@ -377,24 +374,29 @@
         </div>
 
         <div class="cta-box">
-            <h3>Want to Start Early?</h3>
-            <p>Download your Rebellion Manifesto wall art now. Put it somewhere you'll see it every day.</p>
-            <a href="#" class="cta-button" onclick="alert('Download coming soon!')">Download Manifesto</a>
+            <h3>Your Digital Toolkit</h3>
+            <p>Download your products now. Everything is printable and ready to use.</p>
+            <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                <a href="#" class="cta-button" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.3);">📄 Permission Slips (PDF)</a>
+                <a href="#" class="cta-button" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.3);">📓 Un-Resolution Planner (PDF)</a>
+                <a href="#" class="cta-button" style="background: rgba(255,255,255,0.2); color: white; border-color: rgba(255,255,255,0.3);">🃏 Daily Mindset Cards (PDF)</a>
+            </div>
         </div>
 
         <div class="share-section">
             <h3>Spread the Rebellion</h3>
             <p class="share-text">Know someone who needs permission to slow down? Share the rebellion with them.</p>
             <div class="share-buttons">
-                <a href="https://twitter.com/intent/tweet?text=I%20just%20joined%20the%20Resolution%20Rebellion%20%E2%80%94%2025%20days%20of%20intention%20without%20the%20pressure.%20Join%20me%3A%20https%3A%2F%2Fresolutionrebellion.com" class="share-btn share-twitter" target="_blank">Share on X</a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fresolutionrebellion.com" class="share-btn share-facebook" target="_blank">Share on Facebook</a>
-                <a href="mailto:?subject=Join%20the%20Resolution%20Rebellion&body=I%20thought%20you%20might%20need%20this%3A%20https%3A%2F%2Fresolutionrebellion.com" class="share-btn share-email">Email a Friend</a>
+                <a href="https://twitter.com/intent/tweet?text=I%20just%20joined%20New%20Year's%20FOMO%3A%20The%20Unresolution%20%E2%80%94%2025%20days%20of%20intention%20without%20the%20pressure.%20Join%20me%3A%20https%3A%2F%2Fnewyears-fomo.vercel.app" class="share-btn share-twitter" target="_blank">Share on X</a>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fnewyears-fomo.vercel.app" class="share-btn share-facebook" target="_blank">Share on Facebook</a>
+                <a href="mailto:?subject=Join%20New%20Year's%20FOMO%3A%20The%20Unresolution&body=I%20thought%20you%20might%20need%20this%3A%20https%3A%2F%2Fnewyears-fomo.vercel.app" class="share-btn share-email">Email a Friend</a>
             </div>
         </div>
 
         <footer>
-            <p>Questions? Email <a href="mailto:noellachase@agentmail.to">noellachase@agentmail.to</a></p>
-            <p style="margin-top: 0.5rem;">© 2027 Noella Chase Designz. Made with rebellion in Lacombe, Alberta.</p>
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--primary); margin-bottom: 0.5rem;">Noella Chase Designz</p>
+            <p>Questions? Email <a href="mailto:noellachasedesignz@gmail.com">noellachasedesignz@gmail.com</a></p>
+            <p style="margin-top: 0.5rem;">© 2027 Noella Chase Designz. Made with intention in Lacombe, Alberta.</p>
         </footer>
     </div>
 </body>
