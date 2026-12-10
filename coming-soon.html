@@ -247,6 +247,13 @@
             <p class="privacy-note">Your email is safe with me. No spam, ever.</p>
         </div>
 
+        <div class="buy-section" style="margin: 2rem 0; padding: 2rem; background: var(--white); border-radius: 16px; border: 2px solid var(--secondary);">
+            <h2 style="font-family: 'Playfair Display', serif; color: var(--primary); margin-bottom: 0.75rem;">Ready to Start?</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">Get instant access to The Unresolution toolkit for just <strong>$27</strong></p>
+            <button onclick="buyNow()" style="padding: 1rem 3rem; font-size: 1.1rem; background: var(--primary); color: var(--white); border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s;">Buy Now — $27</button>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">Secure payment via Stripe. Instant digital delivery.</p>
+        </div>
+
         <div class="features">
             <div class="feature">
                 <div class="feature-icon">📓</div>
@@ -263,7 +270,12 @@
         </div>
     </div>
 
+    <!-- Stripe -->
+    <script async src="https://js.stripe.com/v3/"></script>
+    
     <script>
+        const stripe = Stripe('pk_live_51TJfYaLjelPaEmdMcaBvPMQWLe8MaRQPPPHPXWXf1ryRz4pO2nIcYVLgMrC6S7qqvBxwbjSlxJ97EiiBZ3PSDhHO00NfnrAjLk');
+        
         function handleSubmit(event) {
             event.preventDefault();
             
@@ -317,6 +329,19 @@
             });
             
             return false;
+        }
+        
+        function buyNow() {
+            stripe.redirectToCheckout({
+                lineItems: [{price: 'price_1UlBGYLjelPaEmdM7C3uFICG', quantity: 1}],
+                mode: 'payment',
+                successUrl: 'https://newyears-fomo.vercel.app/thank-you.html',
+                cancelUrl: 'https://newyears-fomo.vercel.app/coming-soon.html',
+            }).then(function (result) {
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            });
         }
     </script>
 </body>
