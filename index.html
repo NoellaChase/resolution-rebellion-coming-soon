@@ -1477,10 +1477,15 @@
         initStripe();
         
         function buyNow() {
+            console.log('buyNow clicked');
+            console.log('stripe object:', stripe);
+            
             if (!stripe) {
                 alert('Payment system loading... please try again in a moment.');
                 return;
             }
+            
+            console.log('Redirecting to Stripe checkout...');
             
             stripe.redirectToCheckout({
                 lineItems: [{price: 'price_1UlBGYLjelPaEmdM7C3uFICG', quantity: 1}],
@@ -1488,9 +1493,13 @@
                 successUrl: 'https://newyears-fomo.vercel.app/thank-you.html',
                 cancelUrl: 'https://newyears-fomo.vercel.app/index.html',
             }).then(function (result) {
+                console.log('Stripe result:', result);
                 if (result.error) {
                     alert(result.error.message);
                 }
+            }).catch(function(error) {
+                console.error('Stripe error:', error);
+                alert('Error: ' + error.message);
             });
         }
     </script>
