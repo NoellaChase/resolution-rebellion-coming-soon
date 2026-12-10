@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Resolution Rebellion — Coming Soon</title>
+    <title>New Year's FOMO: The Unresolution — Coming Soon</title>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HP6K5HQ2Z1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HP6K5HQ2Z1');
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=PT+Serif:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -17,8 +26,8 @@
             --primary: #4d54ab;
             --primary-dark: #3d4499;
             --primary-light: #6b72c4;
-            --secondary-pink: #ffdddd;
-            --cream: #fff8f6;
+            --secondary: #e8e6f0;
+            --cream: #f8f7fa;
             --text: #000000;
             --text-light: #666666;
             --text-muted: #999999;
@@ -74,7 +83,7 @@
 
         .email-capture {
             background: var(--white);
-            border: 2px solid var(--secondary-pink);
+            border: 2px solid var(--secondary);
             border-radius: 16px;
             padding: 2.5rem;
             margin-bottom: 2rem;
@@ -103,7 +112,7 @@
         input[type="email"] {
             flex: 1;
             padding: 1rem 1.25rem;
-            border: 2px solid var(--secondary-pink);
+            border: 2px solid var(--secondary);
             border-radius: 8px;
             background: var(--white);
             color: var(--text);
@@ -166,7 +175,7 @@
             padding: 1.5rem;
             background: var(--white);
             border-radius: 12px;
-            border: 1px solid var(--secondary-pink);
+            border: 1px solid var(--secondary);
         }
 
         .feature-icon {
@@ -210,28 +219,30 @@
 <body>
     <div class="container">
         <img src="assets/logo.png" alt="Noella Chase Designz" class="brand-logo">
-        <div class="logo">Resolution Rebellion</div>
+        <div class="logo">New Year's FOMO: The Unresolution</div>
         <h1>Coming Soon</h1>
         <p class="subtitle">25 Days of Intention Without the Pressure</p>
 
         <div class="email-capture">
             <h2>Be the First to Know</h2>
-            <p>Drop your email and I'll let you know the moment the Resolution Rebellion is ready. No spam, just a heads up.</p>
+            <p>Drop your email and I'll let you know the moment The Unresolution is ready. No spam, just a heads up.</p>
             
-            <form id="notifyForm" action="https://docs.google.com/forms/d/e/1FAIpQLSd1M3uDvruT8ncA3f37/formResponse" method="POST" target="_blank" onsubmit="showSuccess()">
+            <form id="notifyForm" onsubmit="handleSubmit(event)">
                 <div class="form-group">
                     <input 
                         type="email" 
-                        name="entry.1234567890" 
+                        id="emailInput"
                         placeholder="your@email.com" 
                         required
-                        id="emailInput"
                     >
-                    <button type="submit">Notify Me</button>
+                    <button type="submit" id="submitBtn">Notify Me</button>
                 </div>
             </form>
             <div class="success-message" id="successMessage">
                 ✨ You're on the list! I'll reach out when it's ready.
+            </div>
+            <div class="error-message" id="errorMessage" style="display: none; color: #dc2626; margin-top: 1rem; font-family: 'PT Serif', serif;">
+                Something went wrong. Please try again.
             </div>
             <p class="privacy-note">Your email is safe with me. No spam, ever.</p>
         </div>
@@ -253,14 +264,59 @@
     </div>
 
     <script>
-        function showSuccess() {
-            document.getElementById('successMessage').classList.add('show');
-            document.getElementById('emailInput').value = '';
+        function handleSubmit(event) {
+            event.preventDefault();
             
-            // Reset form after 3 seconds
-            setTimeout(function() {
-                document.getElementById('successMessage').classList.remove('show');
-            }, 5000);
+            const email = document.getElementById('emailInput').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Disable button while submitting
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Submit to our API
+            fetch('/api/subscribe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email: email })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success
+                    successMsg.classList.add('show');
+                    errorMsg.style.display = 'none';
+                    document.getElementById('emailInput').value = '';
+                } else {
+                    // Show error
+                    errorMsg.style.display = 'block';
+                    successMsg.classList.remove('show');
+                }
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Notify Me';
+                
+                // Hide success after 5 seconds
+                setTimeout(function() {
+                    successMsg.classList.remove('show');
+                }, 5000);
+            })
+            .catch(() => {
+                // Show error
+                errorMsg.style.display = 'block';
+                successMsg.classList.remove('show');
+                
+                // Reset button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Notify Me';
+            });
+            
+            return false;
         }
     </script>
 </body>
