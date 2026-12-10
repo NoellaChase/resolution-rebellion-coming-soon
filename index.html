@@ -1462,11 +1462,26 @@
     </script>
     
     <!-- Stripe -->
-    <script async src="https://js.stripe.com/v3/"></script>
+    <script src="https://js.stripe.com/v3/"></script>
     <script>
-        const stripe = Stripe('pk_live_51TJfYaLjelPaEmdMcaBvPMQWLe8MaRQPPPHPXWXf1ryRz4pO2nIcYVLgMrC6S7qqvBxwbjSlxJ97EiiBZ3PSDhHO00NfnrAjLk');
+        let stripe;
+        
+        function initStripe() {
+            if (typeof Stripe !== 'undefined') {
+                stripe = Stripe('pk_live_51TJfYaLjelPaEmdMcaBvPMQWLe8MaRQPPPHPXWXf1ryRz4pO2nIcYVLgMrC6S7qqvBxwbjSlxJ97EiiBZ3PSDhHO00NfnrAjLk');
+            } else {
+                setTimeout(initStripe, 100);
+            }
+        }
+        
+        initStripe();
         
         function buyNow() {
+            if (!stripe) {
+                alert('Payment system loading... please try again in a moment.');
+                return;
+            }
+            
             stripe.redirectToCheckout({
                 lineItems: [{price: 'price_1UlBGYLjelPaEmdM7C3uFICG', quantity: 1}],
                 mode: 'payment',
